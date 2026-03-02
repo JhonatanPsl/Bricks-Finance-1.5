@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#111827" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>PSL CONTROLE DE BRICKS</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <div class="brand">PSL CONTROLE DE BRICKS</div>
+        <div class="sub">Finance • Offline</div>
+      </div>
+      <button class="chip" id="installBtn" hidden>Instalar</button>
+    </header>
+
+    <section class="cards">
+      <div class="card">
+        <div class="k">Saldo em caixa</div>
+        <div class="v" id="saldoCaixa">R$ 0,00</div>
+      </div>
+      <div class="card">
+        <div class="k">Recebido no mês</div>
+        <div class="v" id="recebidoMes">R$ 0,00</div>
+      </div>
+      <div class="card">
+        <div class="k">Lucro no mês</div>
+        <div class="v" id="lucroMes">R$ 0,00</div>
+      </div>
+      <div class="card">
+        <div class="k">Valor em estoque</div>
+        <div class="v" id="valorEstoque">R$ 0,00</div>
+      </div>
+    </section>
+
+    <section class="filter">
+      <select id="mesSelect"></select>
+      <select id="anoSelect"></select>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="vendas">Vendas</button>
+      <button class="tab" data-tab="estoque">Estoque</button>
+      <button class="tab" data-tab="parcelas">Parcelas</button>
+      <button class="tab" data-tab="grafico">Gráfico</button>
+      <button class="tab" data-tab="caixa">Caixa</button>
+    </nav>
+
+    <main class="content">
+      <section class="pane show" id="pane-vendas">
+        <div class="toolbar">
+          <button class="btn primary" id="btnNovaVenda">+ Nova venda</button>
+          <button class="btn" id="btnExportar">Exportar backup</button>
+          <label class="btn ghost">Importar
+            <input type="file" id="importFile" accept="application/json" hidden />
+          </label>
+        </div>
+        <div class="list" id="vendasList"></div>
+      </section>
+
+      
+      <section class="pane" id="pane-estoque">
+        <div class="toolbar">
+          <button class="btn primary" id="btnNovoItem">+ Novo item</button>
+        </div>
+        <div class="hint">Itens em estoque somam <b>Compra + Reparo</b>. Quando vender, escolha o item na venda para ele sair do estoque.</div>
+        <div class="list" id="estoqueList"></div>
+      </section>
+
+      <section class="pane" id="pane-grafico">
+        <div class="hint">Lucro recebido (parcelas pagas) por mês. Últimos 12 meses.</div>
+        <div class="chartWrap">
+          <canvas id="lucroChart" width="900" height="300"></canvas>
+        </div>
+      </section>
+
+      <section class="pane" id="pane-parcelas">
+        <div class="hint">Parcelas entram no <b>caixa</b> só quando você marcar como <b>PAGA</b>.</div>
+        <div class="list" id="parcelasList"></div>
+      </section>
+
+      <section class="pane" id="pane-caixa">
+        <div class="hint">Histórico do caixa (entradas/estornos).</div>
+        <div class="list" id="caixaList"></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal" id="modal" hidden>
+    <div class="sheet">
+      <div class="sheetHead">
+        <div class="sheetTitle" id="modalTitle">Novo</div>
+        <button class="iconBtn" id="modalClose">✕</button>
+      </div>
+      <form id="modalForm" class="form"></form>
+    </div>
+  </div>
+
+  <script src="db.js?v=8"></script>
+  <script src="app.js?v=8"></script>
+</body>
+</html>
